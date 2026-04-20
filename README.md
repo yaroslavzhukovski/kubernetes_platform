@@ -1,8 +1,23 @@
 # AKS Platform Project
 
-Production-aligned AKS platform project built for interview presentation and hands-on platform practice. The repository demonstrates how to provision, secure, connect, and operate a small Azure Kubernetes Service platform using Terraform for Azure infrastructure and YAML manifests for Kubernetes resources.
+This project shows how to build a small but realistic application platform on Azure Kubernetes Service. It focuses on the operational problems teams face in real environments: exposing applications safely, separating internal and public services, protecting secrets, and making the platform easier to operate and troubleshoot.
 
-## What this project demonstrates
+## Business problems this project addresses
+
+- how to expose an application to users without exposing every internal component
+- how to separate public-facing and internal workloads on the same Kubernetes platform
+- how to control which services are allowed to talk to each other
+- how to let workloads use cloud secrets without storing credentials in code or YAML
+- how to keep the platform reproducible so another engineer can rebuild and support it
+
+## Why it matters
+
+- reduces security risk by keeping backend services internal and moving secrets to Azure Key Vault
+- makes changes easier to review because infrastructure and Kubernetes resources are versioned in code
+- improves supportability with monitored infrastructure, controlled traffic flow, and clearer workload boundaries
+- creates a platform foundation that can be reused for small business applications and internal services
+
+## Current solution scope
 
 - Azure infrastructure provisioned with Terraform
 - AKS with Azure RBAC, Azure CNI Overlay, and Cilium-based network policy enforcement
@@ -12,17 +27,7 @@ Production-aligned AKS platform project built for interview presentation and han
 - workload identity and Azure Key Vault integration
 - Log Analytics integration for cluster monitoring and diagnostics
 
-## Current status
-
-The project is currently in Baseline 3 hardening. Baseline 1 and Baseline 2 have been implemented and validated, and the current hardening work focuses on stronger workload placement and improved observability without adding unnecessary complexity such as a private cluster.
-
-## Baseline model
-
-- Baseline 1: working AKS foundation with Azure networking, monitoring, and verified `kubectl` access
-- Baseline 2: secure platform behavior with namespaces, ingress, NetworkPolicy, workload identity, and Key Vault access
-- Baseline 3: production-aligned hardening with dedicated workload node pools, stronger diagnostics, and clearer operational boundaries
-
-## Implemented features
+## What is implemented today
 
 - Azure resource group, VNet, subnet, Log Analytics workspace, Key Vault, and AKS cluster
 - Azure RBAC enabled for cluster access
@@ -57,11 +62,11 @@ The project is currently in Baseline 3 hardening. Baseline 1 and Baseline 2 have
 - Check backend path with `curl http://<ingress-ip>/api`
 - Check workload identity by reading a Key Vault secret from the backend test pod
 
-## Scope and limits
+## Current limits
 
-- The project is production-aligned, not fully production-complete
-- A private cluster is intentionally not part of the current scope
-- Application code is intentionally minimal so the repository stays focused on platform engineering rather than software development
+- the project is production-aligned, not fully production-complete
+- a private cluster is intentionally not part of the current scope
+- application code is intentionally minimal so the focus stays on platform design and operations
 
 ## Supporting documentation
 
