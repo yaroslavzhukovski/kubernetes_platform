@@ -3,6 +3,61 @@
 ## Overview
 This repository models a small but realistic AKS platform on Azure. The focus is platform design rather than application complexity: infrastructure is provisioned with Terraform, Kubernetes resources are defined with YAML, and Azure-native integrations are used where they improve security or operations.
 
+## Detailed architecture diagram
+
+```mermaid
+flowchart LR
+    User[End User]
+    Operator[Platform Operator]
+
+    subgraph Azure[Azure Subscription]
+        subgraph RG[Resource Group]
+            VNet[Virtual Network]
+            Subnet[AKS Node Subnet]
+            LAW[Log Analytics Workspace]
+            KV[Azure Key Vault]
+
+            subgraph AKS[AKS Cluster]
+                APIServer[AKS API Server]
+
+                subgraph SystemPool[System Node Pool]
+                    AppRouting[AKS Application Routing]
+                    CoreAddons[Core AKS Add-ons]
+                    Cilium[Cilium Policy and Data Plane]
+                end
+
+                subgraph AppsPool[Apps Node Pool]
+                    subgraph FrontendNS[Namespace: frontend]
+                        Ingress[Ingress Resource]
+                        FrontendSvc[Frontend Service]
+                        FrontendPods[Frontend Pods]
+                    end
+
+                    subgraph BackendNS[Namespace: backend]
+                        BackendSvc[Backend Service]
+                        BackendPods[Backend Pods]
+                        SA[Service Account with Workload Identity]
+                        TestPod[Workload Identity Test Pod]
+                    end
+                end
+            end
+        end
+    end
+
+    User --> AppRouting
+    AppRouting --> Ingress
+    Ingress --> FrontendSvc
+    FrontendSvc --> FrontendPods
+    FrontendPods -->|/api| BackendSvc
+    BackendSvc --> BackendPods
+    SA --> KV
+    TestPod --> SA
+    AKS --> LAW
+    Operator -->|Azure RBAC + kubectl| APIServer
+    VNet --> Subnet
+    Subnet --> AKS
+```
+
 ## Core architecture
 Internet
 -> AKS application routing ingress

@@ -27,6 +27,39 @@ This project shows how to build a small but realistic application platform on Az
 - workload identity and Azure Key Vault integration
 - Log Analytics integration for cluster monitoring and diagnostics
 
+## Solution diagram
+
+```mermaid
+flowchart LR
+    User[End User] --> Ingress[Public Ingress Endpoint]
+
+    subgraph Azure[Azure Platform]
+        Ingress --> Frontend
+
+        subgraph AKS[AKS Cluster]
+            subgraph SystemPool[System Node Pool]
+                Routing[AKS Application Routing]
+                Monitoring[Cluster Monitoring Components]
+            end
+
+            subgraph AppsPool[Apps Node Pool]
+                subgraph FrontendNS[Frontend Namespace]
+                    Frontend[Frontend Service and Pods]
+                end
+
+                subgraph BackendNS[Backend Namespace]
+                    Backend[Backend Service and Pods]
+                    WorkloadId[Workload Identity Service Account]
+                end
+            end
+        end
+
+        Frontend -->|/api| Backend
+        WorkloadId --> KeyVault[Azure Key Vault]
+        AKS --> LogAnalytics[Log Analytics Workspace]
+    end
+```
+
 ## What is implemented today
 
 - Azure resource group, VNet, subnet, Log Analytics workspace, Key Vault, and AKS cluster
