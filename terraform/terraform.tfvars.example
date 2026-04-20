@@ -1,0 +1,19 @@
+environment                 = "dev"
+location                    = "swedencentral"
+resource_group_name         = "rg-aks-platform-dev"
+vnet_name                   = "vnet-aks-platform-dev"
+vnet_address_space          = ["10.20.0.0/16"]
+aks_subnet_name             = "snet-aks-dev"
+aks_subnet_address_prefixes = ["10.20.1.0/24"]
+
+log_analytics_workspace_name   = "law-aks-platform-dev"
+log_analytics_retention_in_days = 30
+
+# Key Vault names must be globally unique in Azure.
+key_vault_name                     = "kvaksplatformdev001"
+key_vault_purge_protection_enabled = false
+
+tags = {
+  owner       = "yaros"
+  cost_center = "interview-case"
+}

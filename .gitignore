@@ -1,0 +1,31 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfplan
+plan.tf
+
+# Terraform variables
+terraform.tfvars
+*.auto.tfvars
+
+# Local environment and tooling
+*.tmp
+*.log
+.env
+.env.*
+.vscode/
+.idea/
+
+# Local Kubernetes files
+.kube/
+
+# OS files
+Thumbs.db
+.DS_Store

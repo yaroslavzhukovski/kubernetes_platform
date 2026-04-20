@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: backend-workload-test
+  namespace: backend
+  labels:
+    azure.workload.identity/use: "true"
+spec:
+  serviceAccountName: backend-workload
+  nodeSelector:
+    workload: apps
+  containers:
+    - name: azure-cli
+      image: mcr.microsoft.com/azure-cli:2.64.0
+      command: ["/bin/sh", "-c"]
+      args:
+        - sleep 3600
+  restartPolicy: Never
